@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>QuickNotes Settings</title>
+<link rel="stylesheet" href="../shared/tokens.css" />
+<link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="opt-shell">
+    <header class="opt-header">
+      <div class="opt-brand">
+        <span class="opt-brand-dot"></span>
+        <h1>QuickNotes Settings</h1>
+      </div>
+      <p class="opt-sub">Fast, offline note-copying, tuned your way.</p>
+    </header>
+
+    <div class="opt-grid">
+      <section class="opt-card">
+        <h2>General</h2>
+
+        <div class="opt-row">
+          <div>
+            <label for="default-view">Default view</label>
+            <p class="opt-hint">Which list opens when you launch QuickNotes.</p>
+          </div>
+          <select id="default-view">
+            <option value="all">All Notes</option>
+            <option value="pinned">Pinned</option>
+            <option value="favorites">Favorites</option>
+            <option value="recent">Recent</option>
+            <option value="quickcopy">Quick Copy</option>
+          </select>
+        </div>
+
+        <div class="opt-row">
+          <div>
+            <label for="theme">Theme</label>
+            <p class="opt-hint">Light, dark, or match your system.</p>
+          </div>
+          <select id="theme">
+            <option value="system">System default</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </div>
+
+        <div class="opt-row">
+          <div>
+            <label for="auto-save">Auto-save while editing</label>
+            <p class="opt-hint">Saves shortly after you stop typing.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="auto-save" /><span class="slider"></span></label>
+        </div>
+
+        <div class="opt-row">
+          <div>
+            <label for="confirm-delete">Confirm before deleting</label>
+            <p class="opt-hint">Ask before a note is removed (you can still undo).</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="confirm-delete" /><span class="slider"></span></label>
+        </div>
+      </section>
+
+      <section class="opt-card">
+        <h2>Copy</h2>
+
+        <div class="opt-row">
+          <div>
+            <label for="copy-title-with-content">Copy title with content by default</label>
+            <p class="opt-hint">The main Copy button includes the title, not just the body.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="copy-title-with-content" /><span class="slider"></span></label>
+        </div>
+
+        <div class="opt-row">
+          <div>
+            <label for="show-copied-toast">Show "Copied!" notification</label>
+            <p class="opt-hint">A small confirmation toast after every copy.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="show-copied-toast" /><span class="slider"></span></label>
+        </div>
+
+        <div class="opt-row">
+          <div>
+            <label for="copy-plain-text">Always copy as plain text</label>
+            <p class="opt-hint">Strips any formatting so pasted text matches the destination.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="copy-plain-text" /><span class="slider"></span></label>
+        </div>
+      </section>
+
+      <section class="opt-card">
+        <h2>Web Clipping</h2>
+
+        <div class="opt-row">
+          <div>
+            <label for="web-clipping-enabled">Enable right-click "Save to QuickNotes"</label>
+            <p class="opt-hint">Adds an item to the context menu when text is selected.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="web-clipping-enabled" /><span class="slider"></span></label>
+        </div>
+
+        <div class="opt-row">
+          <div>
+            <label for="save-source-url">Automatically save source URL</label>
+            <p class="opt-hint">Keeps a link back to the page a clip came from.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="save-source-url" /><span class="slider"></span></label>
+        </div>
+
+        <div class="opt-row">
+          <div>
+            <label for="save-source-title">Save webpage title</label>
+            <p class="opt-hint">Stores the page title alongside the source link.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="save-source-title" /><span class="slider"></span></label>
+        </div>
+
+        <div class="opt-row">
+          <div>
+            <label for="floating-quick-save">Floating "Save Note" button on selection</label>
+            <p class="opt-hint">Optional — shows a small button near any text you highlight.</p>
+          </div>
+          <label class="switch"><input type="checkbox" id="floating-quick-save" /><span class="slider"></span></label>
+        </div>
+      </section>
+
+      <section class="opt-card">
+        <h2>Data</h2>
+        <p class="opt-hint" style="margin-top:-4px;">Everything stays on this device. Export a backup any time.</p>
+
+        <div class="opt-actions-row">
+          <button class="btn btn-outline" id="export-json">Export as JSON</button>
+          <button class="btn btn-outline" id="export-md">Export as Markdown</button>
+          <label class="btn btn-outline" for="import-file">Import from JSON</label>
+          <input type="file" id="import-file" accept="application/json" hidden />
+        </div>
+
+        <div class="opt-danger-zone">
+          <div>
+            <strong>Clear all notes</strong>
+            <p class="opt-hint">Permanently deletes every note. This cannot be undone.</p>
+          </div>
+          <button class="btn btn-danger" id="clear-all">Clear all notes</button>
+        </div>
+      </section>
+
+      <section class="opt-card opt-card-permissions">
+        <h2>Privacy &amp; Permissions</h2>
+        <ul class="perm-list">
+          <li><strong>storage</strong> — saves your notes and settings locally, on this device only.</li>
+          <li><strong>contextMenus</strong> — powers the right-click "Save to QuickNotes" action.</li>
+          <li>The floating "Save Note" button (optional, off by default) runs from a content script that only reads the text you've highlighted — nothing else on the page.</li>
+        </ul>
+        <p class="opt-hint">QuickNotes makes no network requests, collects no analytics, and never reads your browsing history.</p>
+      </section>
+    </div>
+
+    <div class="opt-toast" id="opt-toast" hidden></div>
+  </div>
+  <script type="module" src="options.js"></script>
+</body>
+</html>

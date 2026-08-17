@@ -1,0 +1,24 @@
+.qn-floating-save-btn {
+  all: initial;
+  font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #2a1a03;
+  background: linear-gradient(180deg, #f8bc55, #f5a623);
+  padding: 7px 13px;
+  border-radius: 999px;
+  box-shadow: 0 8px 20px -6px rgba(15, 23, 42, 0.35);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  animation: qn-pop-in 0.14s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.qn-floating-save-btn:hover {
+  box-shadow: 0 10px 24px -6px rgba(15, 23, 42, 0.42);
+}
+
+@keyframes qn-pop-in {
+  from { opacity: 0; transform: translateY(4px) scale(0.92); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}

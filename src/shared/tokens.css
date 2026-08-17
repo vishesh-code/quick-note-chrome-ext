@@ -1,0 +1,185 @@
+@font-face {
+  font-family: "Sora";
+  src: url("../../assets/fonts/sora-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora";
+  src: url("../../assets/fonts/sora-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Sora";
+  src: url("../../assets/fonts/sora-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../../assets/fonts/pjs-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../../assets/fonts/pjs-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../../assets/fonts/pjs-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../../assets/fonts/pjs-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* ---- Brand ---- */
+  --qn-slate-950: #0b1220;
+  --qn-slate-900: #101a2c;
+  --qn-slate-800: #1e293b;
+  --qn-slate-700: #2c3b52;
+  --qn-slate-600: #415471;
+  --qn-slate-500: #64748b;
+  --qn-slate-400: #94a3b8;
+  --qn-slate-300: #c3cddb;
+  --qn-slate-200: #dde3ec;
+  --qn-slate-100: #eef1f6;
+  --qn-slate-50:  #f7f9fc;
+
+  --qn-amber-700: #b3730f;
+  --qn-amber-600: #d68812;
+  --qn-amber-500: #f5a623;
+  --qn-amber-400: #f8bc55;
+  --qn-amber-100: #fdecd0;
+
+  --qn-danger: #d9534f;
+  --qn-danger-bg: #fbeceb;
+  --qn-success: #3ea56e;
+
+  /* ---- Typography ---- */
+  --qn-font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --qn-font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* ---- Radii & shadow language ---- */
+  --qn-radius-sm: 8px;
+  --qn-radius-md: 12px;
+  --qn-radius-lg: 18px;
+  --qn-radius-pill: 999px;
+
+  --qn-shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --qn-shadow-md: 0 6px 20px -6px rgba(15, 23, 42, 0.18);
+  --qn-shadow-lg: 0 16px 40px -12px rgba(15, 23, 42, 0.28);
+  --qn-shadow-glow: 0 0 0 3px rgba(245, 166, 35, 0.22);
+
+  --qn-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---- Light theme (default) ---- */
+:root,
+[data-theme="light"] {
+  --qn-bg: var(--qn-slate-50);
+  --qn-surface: rgba(255, 255, 255, 0.78);
+  --qn-surface-solid: #ffffff;
+  --qn-surface-raised: #ffffff;
+  --qn-border: rgba(30, 41, 59, 0.09);
+  --qn-border-strong: rgba(30, 41, 59, 0.16);
+  --qn-text: var(--qn-slate-900);
+  --qn-text-muted: var(--qn-slate-500);
+  --qn-text-faint: var(--qn-slate-400);
+  --qn-primary: var(--qn-slate-800);
+  --qn-primary-strong: var(--qn-slate-900);
+  --qn-primary-contrast: #ffffff;
+  --qn-accent: var(--qn-amber-500);
+  --qn-accent-contrast: #2a1a03;
+  --qn-chip-bg: var(--qn-slate-100);
+  --qn-chip-text: var(--qn-slate-700);
+  --qn-scrollbar: rgba(30, 41, 59, 0.18);
+  --qn-backdrop-blur: blur(18px);
+}
+
+/* ---- Dark theme ---- */
+[data-theme="dark"] {
+  --qn-bg: var(--qn-slate-950);
+  --qn-surface: rgba(30, 41, 59, 0.6);
+  --qn-surface-solid: var(--qn-slate-900);
+  --qn-surface-raised: #17233a;
+  --qn-border: rgba(226, 232, 240, 0.08);
+  --qn-border-strong: rgba(226, 232, 240, 0.16);
+  --qn-text: #eef1f6;
+  --qn-text-muted: var(--qn-slate-400);
+  --qn-text-faint: var(--qn-slate-600);
+  --qn-primary: #eef1f6;
+  --qn-primary-strong: #ffffff;
+  --qn-primary-contrast: var(--qn-slate-900);
+  --qn-accent: var(--qn-amber-500);
+  --qn-accent-contrast: #2a1a03;
+  --qn-chip-bg: rgba(226, 232, 240, 0.08);
+  --qn-chip-text: var(--qn-slate-300);
+  --qn-scrollbar: rgba(226, 232, 240, 0.18);
+  --qn-backdrop-blur: blur(18px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--qn-bg);
+  color: var(--qn-text);
+  font-family: var(--qn-font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--qn-scrollbar);
+  border-radius: var(--qn-radius-pill);
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--qn-accent);
+  outline-offset: 2px;
+  border-radius: var(--qn-radius-sm);
+}
+
+button {
+  font-family: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
